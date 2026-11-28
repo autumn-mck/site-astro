@@ -7,12 +7,10 @@ const { date } = Astro.props;
 ---
 
 <time datetime={date.toISOString()}>
-	{
-		date.toLocaleDateString("en-gb", {
-			weekday: "short",
-			year: "numeric",
-			month: "short",
-			day: "2-digit",
-		})
-	}</time
+	{date.toLocaleDateString("en-gb", {
+		weekday: "short",
+		year: "numeric",
+		month: "short",
+		day: "2-digit",
+	})}</time
 >

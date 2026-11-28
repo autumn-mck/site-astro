@@ -34,8 +34,8 @@ html::before {
 	left: 0;
 	width: 100vw;
 	height: 100vh;
-	background-image: url("/images/montreux.avif");
-	filter: brightness(0.35) contrast(1.05) blur(3px) saturate(1.5);
+	background-image: url("/images/eclipse.avif");
+	filter: brightness(0.7) contrast(1.05) blur(0px) saturate(1.2);
 	background-position: center;
 	background-repeat: no-repeat;
 	background-size: cover;

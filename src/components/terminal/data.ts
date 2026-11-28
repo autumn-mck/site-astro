@@ -16,7 +16,7 @@ import {
 
 export type envType = Record<string, string>;
 
-export const user = document.getElementById("terminal")!.dataset.user;
+export const user = document.querySelector<HTMLElement>("[data-window]")?.dataset.user;
 
 let currentDir = "/home/autumn";
 export function setCurrentDir(dir: string) {
@@ -42,6 +42,7 @@ export const filesystem = {
 	home: {
 		autumn: {
 			".secret.txt": "you found a secret!",
+			"about.md": document.querySelector(`[data-file="about.md"]`)?.outerHTML ?? "",
 			"me.avif": (document.getElementById("img")! as HTMLImageElement).src,
 			projects: {},
 			blog: {},

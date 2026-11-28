@@ -15,25 +15,23 @@ const links = [
 
 	<nav>
 		<ul>
-			{
-				links.map((link, index) => {
-					return (
-						<>
-							<li>
-								<span class="wawa" aria-hidden>
-									{link.text}
-								</span>
-								<a href={link.to}>{link.text}</a>
-							</li>
-							{index !== links.length - 1 && (
-								<span class="divider" aria-hidden>
-									∗
-								</span>
-							)}
-						</>
-					);
-				})
-			}
+			{links.map((link, index) => {
+				return (
+					<>
+						<li>
+							<span class="wawa" aria-hidden>
+								{link.text}
+							</span>
+							<a href={link.to}>{link.text}</a>
+						</li>
+						{index !== links.length - 1 && (
+							<span class="divider" aria-hidden>
+								∗
+							</span>
+						)}
+					</>
+				);
+			})}
 		</ul>
 	</nav>
 </header>

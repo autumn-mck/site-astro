@@ -1,5 +1,5 @@
 import { type envType } from "../data";
-import { printTermLine, printImage } from "../terminal";
+import { printTermLine, printImage, printRawHTML } from "../terminal";
 import { checkOptionsFromArgs, tryParsePath, getObjAtPath, type optionType } from "./jsh";
 
 export default async function cat(_env: envType, ...args: string[]) {
@@ -84,8 +84,12 @@ async function catFile(options: Record<string, string | boolean>, file: string) 
 	} else if (typeof obj === "string") {
 		const extension = file.split(".")?.pop()!;
 
+		const formattingRequested = Object.values(options).some(Boolean);
+
 		if (imageExtensions.includes(extension)) {
 			printImage(obj);
+		} else if (extension === "md" && !formattingRequested) {
+			printRawHTML(obj);
 		} else {
 			await catText(obj, options);
 		}

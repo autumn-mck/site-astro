@@ -1,0 +1,79 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+	name: string;
+	items: Array<{
+		name: string;
+		textContent: string;
+		href: string | undefined;
+	}>;
+	image: {
+		src: ImageMetadata;
+		alt: string;
+	};
+}
+
+const { name, items, image } = Astro.props;
+
+const maxLength = items
+	.filter((item) => item.name)
+	.reduce((max, item) => Math.max(max, item.name.length), 0);
+const textMaxLength = items
+	.filter((item) => item.textContent)
+	.reduce((max, item) => Math.max(max, item.textContent.length), 0);
+const extraSpaces = 3;
+const dashes = maxLength + textMaxLength + extraSpaces + 1;
+---
+
+<div id="fetch-row">
+	<Image id="img" src={image.src} alt={image.alt} format="avif" />
+	<pre>
+{name}
+{"-".repeat(dashes)}
+{items.map(item =>
+<>{item.name}:{" ".repeat(maxLength - item.name.length + extraSpaces)}{item.href && <a href={item.href} rel="noopener" target="_blank">{item.textContent}</a>}{!item.href && <span>{item.textContent}</span>}<br /></>
+)}</pre>
+</div>
+
+<style>
+	#fetch-row {
+		display: flex;
+		flex-direction: row;
+
+		a,
+		a:visited {
+			text-decoration: none;
+			color: var(--accent-2);
+		}
+
+		a:hover,
+		a:focus {
+			text-decoration: underline;
+			color: var(--accent);
+		}
+	}
+
+	#img {
+		width: 10rem;
+		height: 10rem;
+		margin-right: 1rem;
+		margin-left: 0;
+		border-radius: 0.4rem;
+		image-rendering: pixelated;
+	}
+
+	@media (max-width: 600px) {
+		#img {
+			width: 4rem;
+			height: 4rem;
+		}
+	}
+
+	@media (max-width: 500px) {
+		#fetch-row {
+			flex-direction: column;
+			gap: 0.5rem;
+		}
+	}
+</style>

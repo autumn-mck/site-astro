@@ -1,7 +1,40 @@
 import { getObjAtPath, tryGetCommandPath } from "./commands/jsh";
-import { envVars, getCurrentDir } from "./data";
+import { envVars, getCurrentDir, setCurrentDir } from "./data";
+import { isFocused } from "./focus";
 
-export const terminal = document.getElementById("terminalContent")!;
+type Session = {
+	window: HTMLElement;
+	output: HTMLElement;
+	input: HTMLElement;
+	prompt: HTMLElement;
+	typed: HTMLElement;
+	caret: HTMLElement;
+	title: HTMLElement;
+	cwd: string;
+	history: string[];
+	historyIndex: number;
+};
+
+const sessions: Session[] = [];
+
+export let terminal = document.querySelector<HTMLElement>("[data-term-output]")!;
+
+export function registerSession(win: HTMLElement) {
+	const find = (attr: string) => win.querySelector<HTMLElement>(`[data-term-${attr}]`)!;
+
+	sessions.push({
+		window: win,
+		output: find("output"),
+		input: find("input"),
+		prompt: find("prompt"),
+		typed: find("typed"),
+		caret: find("caret"),
+		title: find("title"),
+		cwd: "/home/autumn",
+		history: [""],
+		historyIndex: 0,
+	});
+}
 
 export function printTermLine(text: string) {
 	const pre = document.createElement("pre");
@@ -109,29 +142,78 @@ async function parseLine(line: string) {
 	}
 }
 
-export async function onEnterKey(command: string) {
-	const typed = document.getElementById("typed")!;
-	const caret = document.getElementById("caret")!;
-	const input = document.getElementById("input")!;
-	const prompt = document.getElementById("prompt")!;
-	const windowTitle = document.getElementById("titlebarText")!;
-	input.style.display = "none";
+let commandQueue = Promise.resolve();
 
-	printTermLine(`${getPrompt()} ${command}`);
+function onEnterKey(session: Session, command: string) {
+	session.input.style.display = "none";
 
-	if (command.trim() !== "") {
-		await parseLine(command);
+	commandQueue = commandQueue.then(async () => {
+		terminal = session.output;
+		setCurrentDir(session.cwd);
+
+		printTermLine(`${getPrompt()} ${command}`);
+
+		if (command.trim() !== "") {
+			await parseLine(command);
+		}
+
+		session.cwd = getCurrentDir();
+		session.prompt.innerText = getPrompt();
+		session.title.innerText = getWindowTitle();
+		terminal.scrollTop = terminal.scrollHeight;
+
+		session.typed.textContent = "";
+		session.caret.style.opacity = "1";
+		session.input.style.display = "block";
+	});
+}
+
+function onKeyPressed(event: KeyboardEvent) {
+	const session = sessions.find((s) => isFocused(s.window));
+	if (!session) return;
+
+	if (["Enter", "Backspace", "ArrowUp", "ArrowDown", " "].includes(event.key)) {
+		event.preventDefault();
 	}
 
-	prompt.innerText = getPrompt();
-	windowTitle.innerText = getWindowTitle();
-	const terminal = document.getElementById("terminalContent")!;
-	terminal.scrollTop = terminal.scrollHeight;
+	const { typed, history } = session;
+	if (event.key === "Enter") {
+		if (typed.textContent) {
+			history.unshift(typed.textContent);
+			session.historyIndex = 0;
+			history[0] = "";
+		}
+		onEnterKey(session, typed.textContent!);
+	} else if (event.key === "Backspace") {
+		if (event.ctrlKey) {
+			// if ctrl + backspace, delete the whole word
+			typed.textContent = typed.textContent!.replace(/\S+\s*$/, "");
+		} else {
+			typed.textContent = typed.textContent!.slice(0, -1);
+		}
+	} else {
+		if (event.key.length === 1 && event.key.charCodeAt(0) >= 32) {
+			typed.textContent += event.key;
+			history[0] = typed.textContent!;
+		}
+	}
 
-	typed.textContent = "";
-	caret.style.opacity = "1";
-	input.style.display = "block";
+	if (event.key === "ArrowUp") {
+		if (session.historyIndex < history.length - 1) {
+			session.historyIndex++;
+			typed.textContent = history[session.historyIndex];
+		}
+	} else if (event.key === "ArrowDown") {
+		if (session.historyIndex > 0) {
+			session.historyIndex--;
+			typed.textContent = history[session.historyIndex];
+		}
+	}
+
+	session.caret.style.opacity = "1";
 }
+
+document.addEventListener("keydown", onKeyPressed);
 
 async function runScript(script: string) {
 	const lines = script.split("\n");

@@ -13,32 +13,24 @@ const { post } = Astro.props;
 
 <a class="post-preview" href={`/${post.id}/`}>
 	<div class="preview-container">
-		{
-			post.data.previewImage && (
-				<Image src={post.data.previewImage} alt="" class="preview-image" />
-			)
-		}
+		{post.data.previewImage && <Image src={post.data.previewImage} alt="" class="preview-image" />}
 		{!post.data.previewImage && <div class="preview-image no-image" />}
 	</div>
 
 	<h3 class="title">{post.data.title}</h3>
-	{
-		post.data.description && (
-			<p>
-				<i>{post.data.description}</i>
-			</p>
-		)
-	}
+	{post.data.description && (
+		<p>
+			<i>{post.data.description}</i>
+		</p>
+	)}
 
 	<p>
 		{post.data.published && <FormattedDate date={post.data.published} />}
-		{
-			post.data.updated && (
-				<>
-					(Updated <FormattedDate date={post.data.updated} />)
-				</>
-			)
-		}
+		{post.data.updated && (
+			<>
+				(Updated <FormattedDate date={post.data.updated} />)
+			</>
+		)}
 	</p>
 </a>
 
