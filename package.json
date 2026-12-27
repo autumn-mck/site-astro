@@ -6,16 +6,16 @@
 	"scripts": {
 		"dev": "astro dev",
 		"start": "astro dev",
-		"build": "astro check && astro build",
+		"build": "tsc --noEmit --runExternalCode && astro build",
 		"preview": "astro preview",
 		"astro": "astro",
 		"format": "biome format --write",
 		"format:check": "biome format"
 	},
 	"dependencies": {
-		"@astrojs/check": "0.9.12",
 		"@astrojs/rss": "4.0.20",
 		"@astrojs/sitemap": "3.7.8",
+		"@astrojs/ts-content-mapper": "^0.2.1",
 		"@catppuccin/vscode": "^3.18.1",
 		"astro": "7.5.3",
 		"astro-html-beautifier": "^1.0.5",
