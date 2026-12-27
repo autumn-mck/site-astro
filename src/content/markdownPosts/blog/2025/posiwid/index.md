@@ -36,7 +36,7 @@ As for the NHS, there is a single clinic to cover all of Northern Ireland - the 
 Even in theory, this system sucks. It's overly complex, with a whole bunch of unnecessary steps.
 
 - Why are you _required_ to be referred by your GP, when all this does is allow for delays, or your GP just saying no?
-- Dysphoria sure is real, I've felt it enough, but a diagnosis as a requirement for healthcare it means people have to either lie as needed to get the treatment that will help them, or be honest and risk being denied.
+- Dysphoria sure is real, I've felt it enough, but a diagnosis as a requirement for healthcare means people have to either lie as needed to get the treatment that will help them, or be honest and risk being denied.
 - A governmental Gender Recognition Panel reads more like the setup for a joke than part of any system to **actually help** people, which theoretically should be the goal here.
 
 ## The process
@@ -45,7 +45,7 @@ A couple of years after I realised I was trans, I began attempting to take the N
 
 Thankfully in my case, my GP listened to me, and within a few weeks I received a letter from the Brackenburn clinic (despite the NHS having my email address), asking me to email or phone them to confirm that I did actually wish to opt into the service. This is an unnecessary step which only serves to add further delays, with the risk of people missing the letter, not being added to the waiting list, and therefore being forgotten about. A week later, I received another two separate letters from the Brackenburn clinic to say I had been added to the waiting list, and also that they are "unable to provide ... a timeframe regarding an initial appointment".
 
-In an [FAQ that has since been removed](https://web.archive.org/web/20191217023650/https://belfasttrust.hscni.net/pdf/BrackenburnClinic-FAQ.pdf) from their website, Brackenburn state they "endeavour to see people for their first appointment within the set target of 13 weeks", while admitting that "this is not always possible". As of January 2027, I had been waiting for about 150 weeks.
+In an [FAQ that has since been removed](https://web.archive.org/web/20191217023650/https://belfasttrust.hscni.net/pdf/BrackenburnClinic-FAQ.pdf) from their website, Brackenburn stated they "endeavour to see people for their first appointment within the set target of 13 weeks", while admitting that "this is not always possible". As of January 2027, I had been waiting for about 150 weeks.
 
 ## (It's bleak)
 
@@ -55,11 +55,11 @@ Despite being told "we are no longer giving out waiting list position numbers"[^
 
 [^5]: [Freedom of Information Act 2000, Section 10](https://www.legislation.gov.uk/ukpga/2000/36/section/10)
 
-As of the start of March 2025, there were 1,083 people on the waiting list. In 2024, only 13 people on this list were seen for initial appointments. This wasn't some abnormal year, [in 2023 there were only 15 nre appointments](https://belfasttrust.hscni.net/wp-content/uploads/wpfd/preview_files/33965-Gender-Identity-Services-Waiting-Times%28c1eccdf067b52bfcb30436ce7f6f3c9f%29.pdf). At the 2024 rate, anybody joining the waiting list would be expected to wait **_over 83 years for an initial appointment_**[^6]. You wouldn't actually have to wait this long though - many people in front of you in the waiting list will die of old age, or otherwise, before they ever receive their initial appointments. Grim way of clearing the backlog.
+As of the start of March 2025, there were 1,083 people on the waiting list. In 2024, only 13 people on this list were seen for initial appointments. This wasn't some abnormal year, [in 2023 there were only 15 new appointments](https://belfasttrust.hscni.net/wp-content/uploads/wpfd/preview_files/33965-Gender-Identity-Services-Waiting-Times%28c1eccdf067b52bfcb30436ce7f6f3c9f%29.pdf). At the 2024 rate, anybody joining the waiting list would be expected to wait **_over 83 years for an initial appointment_**[^6]. You wouldn't actually have to wait this long though - many people in front of you in the waiting list will die of old age, or otherwise, before they ever receive their initial appointments. Grim way of clearing the backlog.
 
 [^6]: I have no idea how the average wait for people getting an initial appointment in 2024 was 4 years, when reportedly, there were already people [waiting for 7 years that same year](https://www.belfastlive.co.uk/news/northern-ireland/northern-irelands-only-nhs-gender-29969172)
 
-**Update:** According to [the response to my request from Jan 2026](https://belfasttrust.hscni.net/download/804/january/24407/35864-brackenburn-gender-identity-clinic.pdf), 47 people were seen for initial appointments in 2025, and there were 1,193 people on the waiting list. Now the wait is *only* 25 years! And still growing 3 times faster than new people are being seen.
+**Update:** According to [the response to my request from Jan 2026](https://belfasttrust.hscni.net/download/804/january/24407/35864-brackenburn-gender-identity-clinic.pdf), 47 people were seen for initial appointments in 2025, and there were 1,193 people on the waiting list. Now the wait is *only* 25 years! And still growing 2 times faster than new people are being seen.
 
 Also shockingly, **_not a single person under the age of 18 was seen for an initial appointment in 2024_**, through the "Knowing Our Identity" service. The Trust put this down to "staffing issues due to sickness and maternity leave", but [nobody was seen in 2025 either](https://belfasttrust.hscni.net/download/804/january/24407/35864-brackenburn-gender-identity-clinic.pdf).
 
@@ -117,7 +117,7 @@ Two weeks after my case was raised with the department directly, I was sent the 
 
 My officials are currently considering the business case for the new Lifespan Gender Service, including its funding requirements. They will shortly provide me with advice for my consideration."
 
-The £806,000 plan was [approved in 2025](https://www.health-ni.gov.uk/news/health-minister-confirms-assessment-northern-irelands-gender-identity-services-provision). Whether the "Lifespan Gender Service" fundamentally changes anything is now up to Robbie Butler (UUP), who took over as Minister of Health in August 2026. He also [put his name to](https://www.niassembly.gov.uk/assembly-business/minutes-of-proceedings/session-2024-2025/monday-20-january-2025) Doug Beattie's prisons motion, so I'm sure we're in great hands.
+The plan was [confirmed in July 2025](https://www.irishnews.com/news/northern-ireland/funding-boost-for-northern-ireland-gender-identity-clinic-cautiously-welcomed-NWLHHRK2PZGL3AC54CWZMF7UWM/). Ten months later, the Trust said ["no posts recruited to date"](https://belfasttrust.hscni.net/download/832/may/25249/37007-foi-request-adult-gender-identity-clinic-service-financial-year-2025_2026.pdf). Whether the "Lifespan Gender Service" fundamentally changes anything is now up to Robbie Butler (UUP), who took over as Minister of Health in August 2026. He also [put his name to](https://www.niassembly.gov.uk/assembly-business/minutes-of-proceedings/session-2024-2025/monday-20-january-2025) Doug Beattie's prisons motion, so I'm sure we're in great hands.
 
 ---
 
@@ -131,7 +131,7 @@ About 2 years later, Jonathan Buckley (DUP) and Diane Dodds (DUP) have not yet r
 
 We continue to fight and survive, as we always have.
 
-You don't need somebody else's approval to exist. Most, if not all, of the trans people in the UK I have known, go DIY. If you're considering it, <https://pghrt.diy/>.
+You don't need somebody else's approval to exist. Most, if not all, of the trans people in the UK I have known go DIY. If you're considering it, <https://pghrt.diy/>.
 
 Community is more important than ever. Be kind, and support each other.
 
