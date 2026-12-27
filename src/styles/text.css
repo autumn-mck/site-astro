@@ -205,6 +205,19 @@ section.footnotes {
 	padding-bottom: 1rem;
 }
 
+body:has(section.footnotes) {
+	main {
+		margin-bottom: 0;
+	}
+
+	footer {
+		max-width: none;
+		margin: 0;
+		padding: 1rem max(0px, calc((100% - 30ch) / 2));
+		background-color: var(--base-below);
+	}
+}
+
 details {
 	padding: 0.7rem 1rem;
 	margin: 0.5rem 1rem;
