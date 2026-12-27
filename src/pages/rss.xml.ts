@@ -7,7 +7,23 @@ import MarkdownIt from "markdown-it";
 import { parse as htmlParser } from "node-html-parser";
 import type { AstroGlobal, ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
-const markdownParser = new MarkdownIt();
+// allow raw HTML in posts (e.g. <details>), it gets sanitized below
+const markdownParser = new MarkdownIt({ html: true });
+
+const mathTags = [
+	"math",
+	"mfrac",
+	"mi",
+	"mn",
+	"mo",
+	"mrow",
+	"mspace",
+	"msqrt",
+	"msub",
+	"msubsup",
+	"msup",
+	"mtext",
+];
 
 const imagesGlob = import.meta.glob<{ default: ImageMetadata }>(
 	"/src/content/**/*.{jpeg,jpg,png,gif,avif,webp,svg}", // add more image formats if needed
@@ -50,6 +66,15 @@ export async function GET(context: AstroGlobal) {
 			}
 		}
 
+		// feed readers don't know the post's URL, so relative links have to be made absolute
+		const postUrl = new URL(`/${post.id}/`, context.site);
+		for (const link of html.querySelectorAll("a[href]")) {
+			link.setAttribute("href", new URL(link.getAttribute("href")!, postUrl).href);
+		}
+		for (const media of html.querySelectorAll("video[src], source[src]")) {
+			media.setAttribute("src", new URL(media.getAttribute("src")!, postUrl).href);
+		}
+
 		feed.push({
 			title: post.data.title,
 			pubDate: post.data.published,
@@ -57,7 +82,24 @@ export async function GET(context: AstroGlobal) {
 			link: `/${post.id}`,
 			// sanitize the new html string with corrected image paths
 			content: sanitizeHtml(html.toString(), {
-				allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img"]),
+				allowedTags: sanitizeHtml.defaults.allowedTags.concat([
+					"img",
+					"details",
+					"summary",
+					"center",
+					"video",
+					"source",
+					...mathTags,
+				]),
+				allowedAttributes: {
+					...sanitizeHtml.defaults.allowedAttributes,
+					abbr: ["title"],
+					video: ["src", "controls"],
+					source: ["src", "type"],
+					math: ["display"],
+					mo: ["form", "stretchy", "lspace", "rspace"],
+					mspace: ["width"],
+				},
 			}),
 		});
 	}

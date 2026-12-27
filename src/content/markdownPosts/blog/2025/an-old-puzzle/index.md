@@ -1,6 +1,6 @@
 ---
 title: Decoding a 20-Year-Old Puzzle
-description: Deobfuscating and deciphering
+description: Fun with deobfuscating!
 published: 2025-07-31
 previewImage: ./preview.avif
 ---
